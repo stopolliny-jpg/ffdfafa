@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Longevità</title>
+  <style>
+    html,body{height:100%;margin:0;background:#050018;color:#fff;font-family:Inter,system-ui,Segoe UI,Arial}
+    body{display:grid;place-items:center}
+    .box{max-width:760px;padding:24px 28px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03);text-align:center}
+    a{color:#b780ff}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="margin:0 0 12px">Abrindo Longevità…</h2>
+    <p style="margin:0;opacity:.85">Se estiver abrindo localmente por arquivo, vamos redirecionar para <b>dist/index.html</b>. Em hospedagem, este arquivo só serve como fallback.</p>
+  </div>
+  <script>
+    (function(){
+      var isFile = location.protocol === 'file:';
+      var path = (location.pathname || '').replace(/\\/g,'/');
+      var inDist = /\/dist\/index\.html$/i.test(path);
+      if (isFile && !inDist) {
+        var target = path.replace(/\/index\.html$/i,'/dist/index.html');
+        if (target !== path) location.replace('file://' + target);
+      }
+    })();
+  </script>
+</body>
+</html>
